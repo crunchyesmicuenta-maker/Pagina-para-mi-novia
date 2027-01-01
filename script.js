@@ -89,14 +89,24 @@
   $('[data-close-lightbox]')?.addEventListener('click', () => lightbox?.close());
   lightbox?.addEventListener('click', (event) => { if (event.target === lightbox) lightbox.close(); });
 
-  // Backstage de anécdotas: filtros y lectura ampliada.
-  const anecdoteDialog = $('#anecdoteDialog');
-  $$('[data-filter]').forEach((filter) => filter.addEventListener('click', () => {
-    $$('[data-filter]').forEach((item) => item.classList.toggle('is-active', item === filter));
-    const selected = filter.dataset.filter;
-    $$('.anecdote-card').forEach((card) => card.classList.toggle('is-hidden', selected !== 'all' && card.dataset.anecdoteType !== selected));
+  // Las tarjetas de momentos se sustituyeron por espacios para imágenes.
+  $$('.photo-input').forEach((input) => input.addEventListener('change', () => {
+    const file = input.files?.[0];
+    if (!file || !file.type.startsWith('image/')) return;
+    const slot = input.closest('.game-photo-slot');
+    const preview = $('.photo-preview', slot);
+    const empty = $('.photo-empty', slot);
+    const reader = new FileReader();
+    reader.addEventListener('load', () => {
+      preview.src = reader.result;
+      preview.hidden = false;
+      empty.hidden = true;
+      slot.classList.add('has-image');
+    });
+    reader.readAsDataURL(file);
   }));
-  $$('.anecdote-card').forEach((card) => card.addEventListener('click', () => { $('#dialogTitle').textContent = card.dataset.anecdoteTitle || 'Una anécdota'; $('#dialogContext').textContent = card.dataset.anecdoteContext || 'Backstage'; $('#dialogText').textContent = card.dataset.anecdoteText || ''; anecdoteDialog?.showModal?.(); }));
+
+  const anecdoteDialog = $('#anecdoteDialog');
   $('[data-close-dialog]')?.addEventListener('click', () => anecdoteDialog?.close());
   anecdoteDialog?.addEventListener('click', (event) => { if (event.target === anecdoteDialog) anecdoteDialog.close(); });
 
