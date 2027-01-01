@@ -41,6 +41,8 @@
   // Reproductor musical único. Reemplaza data-src en el elemento audio por tu archivo.
   const audio = $('#audioPlayer');
   const playButton = $('#playButton');
+  const backButton = $('#backButton');
+  const forwardButton = $('#forwardButton');
   const progressBar = $('#progressBar');
   const currentTime = $('#currentTime');
   const duration = $('#duration');
@@ -50,14 +52,18 @@
   const formatTime = (value) => { if (!Number.isFinite(value) || value < 0) return '00:00'; const mins = Math.floor(value / 60); return `${String(mins).padStart(2, '0')}:${String(Math.floor(value % 60)).padStart(2, '0')}`; };
   const setAudioStatus = (text, state = '') => { if (!audioStatus) return; audioStatus.textContent = text; audioStatus.className = `audio-status${state ? ` is-${state}` : ''}`; };
   const source = (audio?.dataset.src || audio?.getAttribute('src') || '').trim();
-  if (audio && source) { audio.src = source; audio.load(); playButton.disabled = false; progressBar.disabled = false; setAudioStatus('Cargando audio…'); }
-  else { if (playButton) playButton.disabled = true; if (progressBar) progressBar.disabled = true; setAudioStatus('Sin audio configurado'); }
-  audio?.addEventListener('loadedmetadata', () => { if (duration) duration.textContent = formatTime(audio.duration); setAudioStatus('Audio listo', 'ready'); });
-  audio?.addEventListener('error', () => { playButton.disabled = true; progressBar.disabled = true; setAudioStatus('No se pudo cargar el audio', 'error'); });
-  audio?.addEventListener('timeupdate', () => { if (currentTime) currentTime.textContent = formatTime(audio.currentTime); if (progressBar && Number.isFinite(audio.duration)) progressBar.value = (audio.currentTime / audio.duration) * 100; });
-  audio?.addEventListener('ended', () => { if (playButton) { playButton.textContent = '▶'; playButton.setAttribute('aria-label', 'Reproducir'); } });
-  playButton?.addEventListener('click', async () => { if (!audio?.src) return; if (audio.paused) { try { await audio.play(); playButton.textContent = 'Ⅱ'; playButton.setAttribute('aria-label', 'Pausar'); } catch { setAudioStatus('Pulsa de nuevo para reproducir', 'error'); } } else { audio.pause(); playButton.textContent = '▶'; playButton.setAttribute('aria-label', 'Reproducir'); } });
-  progressBar?.addEventListener('input', () => { if (audio && Number.isFinite(audio.duration)) audio.currentTime = (Number(progressBar.value) / 100) * audio.duration; });
+  const setControlsEnabled = (enabled) => { [playButton, backButton, forwardButton, progressBar].forEach((control) => { if (control) control.disabled = !enabled; }); };
+  if (audio && source) { audio.src = source; audio.load(); setControlsEnabled(true); setAudioStatus('Cargando audio…'); }
+  else { setControlsEnabled(false); setAudioStatus('Sin audio configurado'); }
+  audio?.addEventListener('error', () => { setControlsEnabled(false); setAudioStatus('No se pudo cargar el audio', 'error'); });
+  audio?.addEventListener('timeupdate', () => { if (currentTime) currentTime.textContent = formatTime(audio.currentTime); if (progressBar && Number.isFinite(audio.duration) && audio.duration > 0) { const percent = (audio.currentTime / audio.duration) * 100; progressBar.value = (percent / 100) * Number(progressBar.max); progressBar.style.setProperty('--played', `${percent}%`); } });
+  audio?.addEventListener('loadedmetadata', () => { if (duration) duration.textContent = formatTime(audio.duration); setControlsEnabled(true); setAudioStatus('Audio listo', 'ready'); });
+  audio?.addEventListener('ended', () => { if (playButton) { playButton.textContent = '▶'; playButton.setAttribute('aria-label', 'Reproducir'); } $('.music-player')?.classList.remove('is-playing'); });
+  playButton?.addEventListener('click', async () => { if (!audio?.src) return; if (audio.paused) { try { await audio.play(); playButton.textContent = 'Ⅱ'; playButton.setAttribute('aria-label', 'Pausar'); $('.music-player')?.classList.add('is-playing'); } catch { setAudioStatus('Pulsa de nuevo para reproducir', 'error'); } } else { audio.pause(); playButton.textContent = '▶'; playButton.setAttribute('aria-label', 'Reproducir'); $('.music-player')?.classList.remove('is-playing'); } });
+  const seekBy = (seconds) => { if (!audio || !Number.isFinite(audio.duration)) return; audio.currentTime = Math.min(audio.duration, Math.max(0, audio.currentTime + seconds)); };
+  backButton?.addEventListener('click', () => seekBy(-10));
+  forwardButton?.addEventListener('click', () => seekBy(10));
+  progressBar?.addEventListener('input', () => { if (audio && Number.isFinite(audio.duration)) audio.currentTime = (Number(progressBar.value) / Number(progressBar.max)) * audio.duration; });
   $('#lyricsToggle')?.addEventListener('click', (event) => { const panel = $('#lyricsPanel'); if (!panel) return; const show = panel.hidden; panel.hidden = !show; event.currentTarget.setAttribute('aria-expanded', show ? 'true' : 'false'); event.currentTarget.textContent = show ? 'Ocultar letra / estrofas' : 'Mostrar letra / estrofas'; });
 
   // Imagen con estado de respaldo y lightbox para la captura principal.
