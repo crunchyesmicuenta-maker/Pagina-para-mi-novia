@@ -64,4 +64,51 @@ section { padding: 116px 0; } .section-heading { display: flex; align-items: end
 .anecdote-dialog,.lightbox { width: min(560px,calc(100% - 32px)); padding: 35px; border: 1px solid var(--line-bright); border-radius: 18px; color: var(--paper); background: #15161b; box-shadow: 0 24px 80px rgba(0,0,0,.65); } .anecdote-dialog::backdrop,.lightbox::backdrop { background: rgba(0,0,0,.76); } .anecdote-dialog h2 { margin: 12px 0; } .anecdote-dialog > p:last-child { color: #b0b0b8; font-size: 15px; line-height: 1.8; } .dialog-close { position: absolute; top: 12px; right: 15px; border: 0; color: #aaaab1; background: transparent; font-size: 24px; cursor: pointer; } .lightbox { max-width: 920px; padding: 45px 18px 18px; text-align: center; } .lightbox img { display: block; width: 100%; max-height: 75vh; object-fit: contain; } .lightbox p { margin: 12px 0 0; color: #ddd; font: 24px var(--serif); }
 [data-reveal] { opacity: 0; transform: translateY(25px); transition: opacity .85s ease,transform .85s cubic-bezier(.2,.75,.25,1); } [data-reveal].is-visible { opacity: 1; transform: none; }
 @media (max-width: 760px) { .section-width,.site-header { width: min(100% - 32px,1120px); } nav { display: none; } .site-header { padding: 21px 0; } .hero { min-height: calc(100vh - 60px); padding-top: 50px; } .hero-footer { position: static; align-self: end; flex-wrap: wrap; margin-top: 80px; } .scroll-cue { width: 100%; margin: 13px 0 0; } section { padding: 82px 0; } .section-heading,.backstage-heading { display: block; } .section-heading > p,.backstage-heading > p { margin-top: 16px; } .memory-grid,.plan-list,.origin-layout,.anecdote-grid,.capsule-grid { grid-template-columns: 1fr; } .plan-item { min-height: 0; } .poem-card { padding: 30px 16px; } .poem-body { padding: 32px 0; } .poem-stanza { margin-bottom: 40px; } .poem-line { font-size: 22px; } .quote-band { padding: 88px 20px; } .music-top { grid-template-columns: 54px 1fr; } .music-art { width: 54px; height: 54px; } .audio-status { grid-column: 1 / -1; justify-self: start; } .music-player { padding: 20px; } .origin-image { aspect-ratio: 4/3; } .quote-gallery { grid-template-columns: 1fr; } .time-panel { padding: 35px 15px; } .site-footer { flex-direction: column; padding-bottom: 45px; } }
+@media (max-width: 760px) {
+  .wordmark { max-width: 230px; font-size: 10px; letter-spacing: .12em; line-height: 1.4; }
+  .hero { min-height: calc(100svh - 60px); padding-bottom: 55px; }
+  .hero h2 { font-size: clamp(47px,13vw,72px); }
+  .hero-description { max-width: 100%; margin: 24px 0; font-size: 14px; line-height: 1.75; }
+  .hero-actions { display: grid; grid-template-columns: 1fr; width: min(100%,320px); }
+  .button { justify-content: center; min-height: 45px; }
+  .hero-footer { margin-top: 65px; font-size: 9px; }
+  .section-heading { margin-bottom: 28px; }
+  .section-heading h2 { font-size: clamp(35px,10vw,54px); }
+  .memory-card { min-height: 0; padding: 22px; }
+  .memory-card h3 { margin-top: 25px; }
+  .plan-panel { padding: 18px; }
+  .music-player { padding: 18px; }
+  .music-top { gap: 13px; }
+  .music-top h3 { font-size: 21px; }
+  .music-top p:not(.overline) { font-size: 11px; }
+  .music-controls { flex-wrap: wrap; gap: 10px; }
+  .progress-wrap { order: 5; flex-basis: 100%; min-width: 100%; margin-top: 7px; }
+  .skip-button,.round-button { width: 44px; height: 44px; }
+  .poem-line { font-size: clamp(20px,5.9vw,25px); line-height: 1.38; overflow-wrap: anywhere; }
+  .poem-stanza { gap: 12px; }
+  .origin-copy { padding: 24px; }
+  .origin-copy p:not(.overline) { font-size: 14px; }
+  .origin-image { aspect-ratio: 4/3; border-radius: 14px; }
+  .backstage { margin-top: 55px; padding-top: 42px; }
+  .anecdote-filter { padding: 9px 11px; font-size: 10px; }
+  .anecdote-card { min-height: 150px; }
+  .capsule-card { padding: 23px; }
+  .elapsed { font-size: clamp(34px,9vw,52px); }
+  .clocks { gap: 24px; }
+  .clocks div { min-width: 135px; }
+  .anecdote-dialog,.lightbox { padding: 30px 22px; }
+}
+@media (max-width: 380px) {
+  .section-width,.site-header { width: calc(100% - 24px); }
+  .site-header { padding-top: 17px; }
+  .hero h2 { font-size: 45px; }
+  section { padding: 70px 0; }
+  .music-player { padding: 14px; }
+  .music-top { grid-template-columns: 48px 1fr; }
+  .music-art { width: 48px; height: 48px; font-size: 22px; }
+  .audio-status { font-size: 9px; }
+  .poem-card { padding-inline: 12px; }
+  .quote-band { padding-inline: 14px; }
+  .quote-band p { font-size: 29px; }
+}
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *,*::before,*::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
