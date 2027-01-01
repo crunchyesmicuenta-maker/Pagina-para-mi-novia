@@ -38,37 +38,7 @@
     revealItems.forEach((item) => observer.observe(item));
   } else revealItems.forEach((item) => item.classList.add('is-visible'));
 
-  // Próxima partida: checklist persistente en el navegador.
-  const planStorageKey = 'cumple-nuestra-proxima-partida-v1';
-  let completedPlans = {};
-  try { completedPlans = JSON.parse(localStorage.getItem(planStorageKey) || '{}'); } catch { completedPlans = {}; }
-  const planInputs = $$('[data-plan]');
-  const updatePlanStatus = () => {
-    const total = Object.values(completedPlans).filter(Boolean).length;
-    const status = $('#planStatus');
-    if (status) status.textContent = `${total} plan${total === 1 ? '' : 'es'} listo${total === 1 ? '' : 's'}`;
-  };
-  planInputs.forEach((input) => {
-    input.checked = Boolean(completedPlans[input.dataset.plan]);
-    input.addEventListener('change', () => {
-      completedPlans[input.dataset.plan] = input.checked;
-      try { localStorage.setItem(planStorageKey, JSON.stringify(completedPlans)); } catch { /* almacenamiento opcional */ }
-      updatePlanStatus();
-    });
-  });
-  updatePlanStatus();
-  $('#resetPlans')?.addEventListener('click', () => {
-    completedPlans = {};
-    planInputs.forEach((input) => { input.checked = false; });
-    try { localStorage.removeItem(planStorageKey); } catch { /* almacenamiento opcional */ }
-    updatePlanStatus();
-  });
-  $$('[data-plan-tab]').forEach((tab) => tab.addEventListener('click', () => {
-    $$('[data-plan-tab]').forEach((item) => { item.classList.toggle('is-active', item === tab); item.setAttribute('aria-selected', item === tab ? 'true' : 'false'); });
-    $$('.plan-list').forEach((panel) => { const active = panel.id === tab.dataset.planTab; panel.hidden = !active; panel.classList.toggle('is-active', active); });
-  }));
-
-  // Reproductor musical. Las URLs se reemplazan en data-src del HTML.
+  // Reproductor musical único. Reemplaza data-src en el elemento audio por tu archivo.
   const audio = $('#audioPlayer');
   const playButton = $('#playButton');
   const progressBar = $('#progressBar');
@@ -79,22 +49,9 @@
   const trackNote = $('#trackNote');
   const formatTime = (value) => { if (!Number.isFinite(value) || value < 0) return '00:00'; const mins = Math.floor(value / 60); return `${String(mins).padStart(2, '0')}:${String(Math.floor(value % 60)).padStart(2, '0')}`; };
   const setAudioStatus = (text, state = '') => { if (!audioStatus) return; audioStatus.textContent = text; audioStatus.className = `audio-status${state ? ` is-${state}` : ''}`; };
-  const loadTrack = (button) => {
-    if (!audio || !button) return;
-    $$('.track-choice').forEach((item) => { const active = item === button; item.classList.toggle('is-active', active); item.setAttribute('aria-selected', active ? 'true' : 'false'); });
-    if (trackTitle) trackTitle.textContent = button.dataset.title || 'Canción especial';
-    if (trackNote) trackNote.textContent = button.dataset.note || '';
-    audio.pause();
-    const source = (button.dataset.src || '').trim();
-    audio.removeAttribute('src');
-    audio.load();
-    if (!source) { playButton.disabled = true; progressBar.disabled = true; progressBar.value = 0; setAudioStatus('Sin audio configurado'); return; }
-    audio.src = source;
-    audio.load();
-    playButton.disabled = false; progressBar.disabled = false; setAudioStatus('Cargando audio…');
-  };
-  $$('.track-choice').forEach((button) => button.addEventListener('click', () => loadTrack(button)));
-  loadTrack($('.track-choice.is-active') || $('.track-choice'));
+  const source = (audio?.dataset.src || '').trim();
+  if (audio && source) { audio.src = source; audio.load(); playButton.disabled = false; progressBar.disabled = false; setAudioStatus('Cargando audio…'); }
+  else { if (playButton) playButton.disabled = true; if (progressBar) progressBar.disabled = true; setAudioStatus('Sin audio configurado'); }
   audio?.addEventListener('loadedmetadata', () => { if (duration) duration.textContent = formatTime(audio.duration); setAudioStatus('Audio listo', 'ready'); });
   audio?.addEventListener('error', () => { playButton.disabled = true; progressBar.disabled = true; setAudioStatus('No se pudo cargar el audio', 'error'); });
   audio?.addEventListener('timeupdate', () => { if (currentTime) currentTime.textContent = formatTime(audio.currentTime); if (progressBar && Number.isFinite(audio.duration)) progressBar.value = (audio.currentTime / audio.duration) * 100; });
@@ -103,13 +60,7 @@
   progressBar?.addEventListener('input', () => { if (audio && Number.isFinite(audio.duration)) audio.currentTime = (Number(progressBar.value) / 100) * audio.duration; });
   $('#lyricsToggle')?.addEventListener('click', (event) => { const panel = $('#lyricsPanel'); if (!panel) return; const show = panel.hidden; panel.hidden = !show; event.currentTarget.setAttribute('aria-expanded', show ? 'true' : 'false'); event.currentTarget.textContent = show ? 'Ocultar letra / estrofas' : 'Mostrar letra / estrofas'; });
 
-  // Alternancia entre captura principal y recuerdos.
-  $$('[data-memory-tab]').forEach((tab) => tab.addEventListener('click', () => {
-    $$('[data-memory-tab]').forEach((item) => { const active = item === tab; item.classList.toggle('is-active', active); item.setAttribute('aria-selected', active ? 'true' : 'false'); });
-    $$('.memory-view').forEach((view) => { view.hidden = view.id !== tab.dataset.memoryTab; view.classList.toggle('is-active', view.id === tab.dataset.memoryTab); });
-  }));
-
-  // Imagen con estado de respaldo y lightbox para recuerdos/frases.
+  // Imagen con estado de respaldo y lightbox para la captura principal.
   const originImage = $('#originImage');
   originImage?.addEventListener('error', () => { originImage.hidden = true; const fallback = $('#imageFallback'); if (fallback) fallback.hidden = false; });
   const lightbox = $('#lightbox'); const lightboxImage = $('#lightboxImage'); const lightboxText = $('#lightboxText');
@@ -118,7 +69,6 @@
   const openOriginImage = () => { if (originImage && !originImage.hidden) openLightbox({ image: originImage.currentSrc || originImage.src }); };
   originFigure?.addEventListener('click', openOriginImage);
   originFigure?.addEventListener('keydown', (event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openOriginImage(); } });
-  $$('.gallery-quote').forEach((quote) => quote.addEventListener('click', () => openLightbox({ text: quote.dataset.lightboxText || quote.textContent })));
   $('[data-close-lightbox]')?.addEventListener('click', () => lightbox?.close());
   lightbox?.addEventListener('click', (event) => { if (event.target === lightbox) lightbox.close(); });
 
