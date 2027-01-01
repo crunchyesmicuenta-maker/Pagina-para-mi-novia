@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#08090b" />
-  <meta name="description" content="Una carta de cumpleaños para mi persona favorita." />
+  <meta name="description" content="Una sorpresa de cumpleaños para celebrar nuestro amor a distancia." />
   <title>Para ti, mi amor</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -40,22 +40,13 @@
         <p class="overline">Aunque hoy nos separen kilómetros</p>
         <h2>Tu cumpleaños<br /><em>también se celebra aquí.</em></h2>
         <p class="hero-description">No puedo estar a tu lado para abrazarte al despertar, pero mi amor encontró la forma de llegar hasta ti. Esta pequeña esquina del mundo es para recordarte que la distancia nunca ha sido más grande que lo que sentimos.</p>
-        <div class="hero-actions">
-          <a class="button button-light" href="#poema">Leer mi poema <span>↓</span></a>
-          <a class="button button-quiet" href="#roblox">Volver al comienzo</a>
-        </div>
+        <div class="hero-actions"><a class="button button-light" href="#poema">Leer mi poema <span>↓</span></a><a class="button button-quiet" href="#roblox">Volver al comienzo</a></div>
       </div>
-      <div class="hero-footer" data-reveal>
-        <span>Dos lugares</span><span class="hero-dot">·</span><span>Un mismo cielo</span>
-        <a href="#poema" class="scroll-cue">Desliza para continuar ↓</a>
-      </div>
+      <div class="hero-footer" data-reveal><span>Dos lugares</span><span class="hero-dot">·</span><span>Un mismo cielo</span><a href="#poema" class="scroll-cue">Desliza para continuar ↓</a></div>
     </section>
 
     <section class="distance section-width" aria-labelledby="distance-title">
-      <div class="section-heading" data-reveal>
-        <div><p class="overline">01 — Amar desde lejos</p><h2 id="distance-title">La distancia mide<br />kilómetros, no amor.</h2></div>
-        <p>Cada día lejos de ti también es una forma de elegirnos: con paciencia, ilusión y ganas de volver a encontrarnos.</p>
-      </div>
+      <div class="section-heading" data-reveal><div><p class="overline">01 — Amar desde lejos</p><h2 id="distance-title">La distancia mide<br />kilómetros, no amor.</h2></div><p>Cada día lejos de ti también es una forma de elegirnos: con paciencia, ilusión y ganas de volver a encontrarnos.</p></div>
       <div class="memory-grid">
         <article class="memory-card" data-reveal><span class="card-index">01</span><h3>Las videollamadas</h3><p>Ese ratito en pantalla que convierte dos habitaciones distintas en nuestro lugar favorito.</p></article>
         <article class="memory-card" data-reveal><span class="card-index">02</span><h3>La espera</h3><p>Contar los días para vernos no pesa tanto cuando sé que al final siempre estás tú.</p></article>
@@ -63,69 +54,57 @@
       </div>
     </section>
 
-    <section class="quote-band" data-reveal>
-      <p>“No importa cuántos cielos nos separen; cuando miro las estrellas, siento que estamos bajo el mismo.”</p>
-      <span>Mi lugar favorito siempre termina siendo contigo.</span>
+    <section class="next-session section-width" aria-labelledby="next-session-title">
+      <div class="section-heading" data-reveal><div><p class="overline">Una cápsula para después</p><h2 id="next-session-title">Nuestra próxima<br />partida.</h2></div><p>Planes pequeños para sentirnos cerca. Márcalos cuando los hagamos realidad.</p></div>
+      <div class="plan-panel" data-reveal>
+        <div class="plan-tabs" role="tablist" aria-label="Tipo de plan"><button class="plan-tab is-active" role="tab" aria-selected="true" aria-controls="plans-distance" data-plan-tab="plans-distance">A distancia</button><button class="plan-tab" role="tab" aria-selected="false" aria-controls="plans-together" data-plan-tab="plans-together">Cuando nos veamos</button></div>
+        <div class="plan-list is-active" id="plans-distance" role="tabpanel"><label class="plan-item"><input type="checkbox" data-plan="distance-film" /><span><b>Película y videollamada</b><small>Elegir una noche, preparar algo rico y verla al mismo tiempo.</small></span></label><label class="plan-item"><input type="checkbox" data-plan="distance-coop" /><span><b>Cooperativo sin rendirse</b><small>Jugar juntos, reírnos de nuestros errores y volver a intentarlo.</small></span></label><label class="plan-item"><input type="checkbox" data-plan="distance-challenge" /><span><b>Reto de 24 horas</b><small>Mandarnos fotos de tres cosas bonitas que encontremos ese día.</small></span></label></div>
+        <div class="plan-list" id="plans-together" role="tabpanel" hidden><label class="plan-item"><input type="checkbox" data-plan="together-walk" /><span><b>Una caminata sin prisa</b><small>Perdernos por algún lugar nuevo y contarnos todo en persona.</small></span></label><label class="plan-item"><input type="checkbox" data-plan="together-dinner" /><span><b>Cena para celebrar</b><small>Brindar por lo que fuimos, lo que somos y lo que viene.</small></span></label><label class="plan-item"><input type="checkbox" data-plan="together-photo" /><span><b>La primera foto juntos</b><small>Guardar en una imagen el abrazo que tanto esperamos.</small></span></label></div>
+        <div class="plan-footer"><span id="planStatus" aria-live="polite">0 planes listos</span><button class="text-button" id="resetPlans" type="button">Restablecer</button></div>
+      </div>
     </section>
 
+    <section class="quote-band" data-reveal><p>“No importa cuántos cielos nos separen; cuando miro las estrellas, siento que estamos bajo el mismo.”</p><span>Mi lugar favorito siempre termina siendo contigo.</span></section>
+
     <section class="poem-section section-width" id="poema" aria-labelledby="poem-title">
-      <div class="section-heading" data-reveal>
-        <div><p class="overline">02 — Un poema para ti</p><h2 id="poem-title">Palabras que cruzan<br />la distancia.</h2></div>
-        <p>Lee despacio. Cada verso aparece poco a poco, como si viajara hasta ti.</p>
-      </div>
-      <div class="poem-card">
-        <div class="poem-rule" aria-hidden="true"></div>
-        <div class="poem-body">
-          <div class="poem-stanza" data-reveal>
-            <p class="poem-line">Querida rosa mía...</p>
-            <p class="poem-line">No sabes lo que me encantas cada día.</p>
-            <p class="poem-line">Las noches en que me duermo... Veo</p>
-            <p class="poem-line">En cómo hacerte feliz en cada momento</p>
-            <p class="poem-line">Porque al ver tus mensajes</p>
-            <p class="poem-line">No deseo nunca que te alejes</p>
-          </div>
-          <div class="poem-stanza" data-reveal>
-            <p class="poem-line">Eres la frágil hoja de girasol, como similar a los giros del sol, brillante, y está allí para alegrar como mi alrededor como un crisol, no me mires con cara de tristeza, que siempre veré en ti con pura fiereza, no dejes llevar y que el pasado te arrastre y dejes de ser como eres hoy, que al pasar de los tiempos verás como a tu lado estoy</p>
-          </div>
-          <div class="poem-stanza" data-reveal>
-            <p class="poem-line">Y no me quiero imaginar un "sin ti" hoy</p>
-            <p class="poem-line">Quiero ser ser el camino y el refugio en cada contagio de un tormento, sepas que yo aquí: amor, cariño, ternura, felicidad, fortaleza, lealtad, presencia, exclusividad, jamás faltará, ya que es una forma tan unica en la que nos depara, mi visión es siempre acompañarte y que nunca te sientas abandonada, porque quiero ver a esta belleza con su cara iluminada, juguemos y aprovechemos cada segundo juntos, en las charlas, peleas y discusiones, que yo siempre dejaré cada día con muy buenas ilusiones, tratare de cuidarte y verte como aleksander a emma, que siempre quise tener a alguien que valga la pena, todo esto siempre lo tuve guardado, para alguien que me encuentre en lo más profundo de mi lado</p>
-          </div>
+      <div class="section-heading" data-reveal><div><p class="overline">02 — Un poema para ti</p><h2 id="poem-title">Palabras que cruzan<br />la distancia.</h2></div><p>Lee despacio. Cada verso aparece poco a poco, como si viajara hasta ti.</p></div>
+      <div class="poem-card"><div class="poem-rule" aria-hidden="true"></div><div class="poem-body">
+        <div class="poem-stanza" data-reveal>
+          <p class="poem-line">Querida rosa mía...</p><p class="poem-line">No sabes lo que me encantas cada día.</p><p class="poem-line">Las noches en que me duermo... Veo</p><p class="poem-line">En cómo hacerte feliz en cada momento.</p><p class="poem-line">Porque al ver tus mensajes,</p><p class="poem-line">no deseo nunca que te alejes.</p>
         </div>
-        <div class="poem-rule" aria-hidden="true"></div>
+        <div class="poem-stanza" data-reveal><p class="poem-line">Eres la frágil hoja de girasol, como similar a los giros del sol, brillante, y está allí para alegrar como mi alrededor como un crisol. No me mires con cara de tristeza, que siempre veré en ti con pura fiereza. No dejes que el pasado te arrastre y dejes de ser como eres hoy; al pasar de los tiempos verás cómo a tu lado estoy.</p></div>
+        <div class="poem-stanza" data-reveal><p class="poem-line">Y no me quiero imaginar un "sin ti" hoy.</p><p class="poem-line">Quiero ser el camino y el refugio en cada contagio de un tormento. Sepas que yo aquí: amor, cariño, ternura, felicidad, fortaleza, lealtad, presencia, exclusividad, jamás faltará, ya que es una forma tan única en la que nos depara. Mi visión es siempre acompañarte y que nunca te sientas abandonada, porque quiero ver a esta belleza con su cara iluminada. Juguemos y aprovechemos cada segundo juntos, en las charlas, peleas y discusiones, que yo siempre dejaré cada día con muy buenas ilusiones. Trataré de cuidarte y verte como Aleksander a Emma, que siempre quise tener a alguien que valga la pena. Todo esto siempre lo tuve guardado, para alguien que me encuentre en lo más profundo de mi lado.</p></div>
+      </div><div class="poem-rule" aria-hidden="true"></div></div>
+    </section>
+
+    <section class="music-section section-width" id="musica" aria-labelledby="music-title">
+      <div class="section-heading" data-reveal><div><p class="overline">Una canción para nosotros</p><h2 id="music-title">Dale play a<br />esta dedicatoria.</h2></div><p>La música empieza en pausa, para que tú decidas cuándo llenar la habitación.</p></div>
+      <div class="music-player" data-reveal>
+        <div class="music-top"><div class="music-art" aria-hidden="true">♫</div><div><p class="overline">Reproductor personal</p><h3 id="trackTitle">Canción de cumpleaños</h3><p id="trackNote">Una pista especial para cuando quieras sentirme cerquita.</p></div><span class="audio-status" id="audioStatus" role="status">Sin audio configurado</span></div>
+        <audio id="audioPlayer" preload="metadata"></audio>
+        <div class="music-controls"><button class="round-button" id="playButton" type="button" aria-label="Reproducir" disabled>▶</button><div class="progress-wrap"><input id="progressBar" type="range" min="0" max="100" value="0" aria-label="Progreso de la canción" disabled /><div class="time-row"><span id="currentTime">00:00</span><span id="duration">00:00</span></div></div></div>
+        <div class="track-row" role="listbox" aria-label="Seleccionar canción"><button class="track-choice is-active" type="button" data-track="birthday" data-src="" data-title="Canción de cumpleaños" data-note="Una pista especial para cuando quieras sentirme cerquita." role="option" aria-selected="true">01 · Cumpleaños</button><button class="track-choice" type="button" data-track="calls" data-src="" data-title="Para nuestras videollamadas" data-note="Para esas noches en que una pantalla se siente como un abrazo." role="option" aria-selected="false">02 · Videollamadas</button><button class="track-choice" type="button" data-track="waiting" data-src="" data-title="Mientras esperamos" data-note="Para contar los días hasta el próximo encuentro." role="option" aria-selected="false">03 · Espera</button></div>
+        <button class="lyrics-toggle text-button" id="lyricsToggle" type="button" aria-expanded="false" aria-controls="lyricsPanel">Mostrar letra / estrofas</button><div class="lyrics-panel" id="lyricsPanel" hidden><p>“Aunque estés lejos, hay canciones que encuentran el camino de regreso a ti.”</p><small>Agrega aquí una estrofa propia o una frase breve de la canción.</small></div>
       </div>
     </section>
 
     <section class="origin section-width" id="roblox" aria-labelledby="origin-title">
-      <div class="section-heading" data-reveal>
-        <div><p class="overline">03 — El comienzo</p><h2 id="origin-title">Donde nos<br />conocimos.</h2></div>
-        <p>En un mundo de bloques, entre avatares y casualidades, empezó nuestra historia.</p>
-      </div>
-      <div class="origin-layout">
-        <div class="origin-copy" data-reveal>
-          <p class="overline">Roblox · 08 de diciembre</p>
-          <p>Quién iba a imaginar que entrar a jugar terminaría llevándome hasta ti. Desde ese día, Roblox dejó de ser solo un juego: se convirtió en el lugar donde encontré a mi persona favorita.</p>
-          <p>Este recuerdo es la primera página de todo lo que todavía nos queda por vivir.</p>
-        </div>
-        <figure class="origin-image" data-reveal><img src="Imagen/JuegoDondeNosConocimos.png" alt="El juego de Roblox donde nos conocimos" /><figcaption>El lugar donde comenzó todo</figcaption></figure>
-      </div>
+      <div class="section-heading" data-reveal><div><p class="overline">03 — El comienzo</p><h2 id="origin-title">Donde nos<br />conocimos.</h2></div><p>En un mundo de bloques, entre avatares y casualidades, empezó nuestra historia.</p></div>
+      <div class="origin-layout"><div class="origin-copy" data-reveal><p class="overline">Roblox · 08 de diciembre</p><p>Quién iba a imaginar que entrar a jugar terminaría llevándome hasta ti. Desde ese día, Roblox dejó de ser solo un juego: se convirtió en el lugar donde encontré a mi persona favorita.</p><p>Este recuerdo es la primera página de todo lo que todavía nos queda por vivir.</p></div><figure class="origin-image" data-reveal tabindex="0" role="button" aria-label="Abrir la captura del juego donde nos conocimos"><div class="image-frame"><img id="originImage" src="Imagen/JuegoDondeNosConocimos.png" alt="El juego de Roblox donde nos conocimos" loading="lazy" /><div class="image-fallback" id="imageFallback" hidden>No pudimos cargar esta imagen.</div></div><figcaption>El lugar donde comenzó todo</figcaption></figure></div>
+      <div class="memory-switcher" data-reveal><div class="switcher-tabs" role="tablist" aria-label="Recuerdos del comienzo"><button class="switcher-tab is-active" type="button" role="tab" aria-selected="true" data-memory-tab="mainMemory">Captura principal</button><button class="switcher-tab" type="button" role="tab" aria-selected="false" data-memory-tab="firstMemories">Primeros recuerdos</button></div><div class="memory-view is-active" id="mainMemory" role="tabpanel"><p>Un juego cualquiera, una fecha cualquiera… hasta que apareciste tú.</p></div><div class="memory-view" id="firstMemories" role="tabpanel" hidden><div class="quote-gallery"><button class="gallery-quote" type="button" data-lightbox-text="La primera partida siempre se queda guardada.">“La primera partida siempre se queda guardada.”<small>Primeros días</small></button><button class="gallery-quote" type="button" data-lightbox-text="Entre risas, mensajes y partidas, empezamos a encontrarnos.">“Entre risas, mensajes y partidas, empezamos a encontrarnos.”<small>Una coincidencia bonita</small></button><button class="gallery-quote" type="button" data-lightbox-text="Lo que comenzó en Roblox terminó siendo mucho más grande que un juego.">“Lo que comenzó en Roblox terminó siendo mucho más grande que un juego.”<small>Lo que vino después</small></button></div></div></div>
+      <div class="backstage" data-reveal><div class="backstage-heading"><div><p class="overline">Backstage de anécdotas</p><h3>Lo que no se ve<br />en la captura.</h3></div><p>Solo momentos nuestros: pequeñas escenas que hicieron especial el comienzo.</p></div><div class="anecdote-filters" role="group" aria-label="Filtrar anécdotas"><button class="anecdote-filter is-active" type="button" data-filter="all">Todas</button><button class="anecdote-filter" type="button" data-filter="laughs">Risas</button><button class="anecdote-filter" type="button" data-filter="chaos">Caos en partida</button><button class="anecdote-filter" type="button" data-filter="tender">Momentos tiernos</button></div><div class="anecdote-grid"><button class="anecdote-card" type="button" data-anecdote-type="laughs" data-anecdote-title="Risas" data-anecdote-context="Primera partida" data-anecdote-text="No necesitábamos conocernos de antes para terminar riéndonos como si lleváramos años jugando juntos."><span>Risas</span><small>Primera partida</small><b>Terminamos riéndonos de todo.</b></button><button class="anecdote-card" type="button" data-anecdote-type="chaos" data-anecdote-title="Caos en partida" data-anecdote-context="Una partida inesperada" data-anecdote-text="Todo salió distinto a lo planeado, pero precisamente por eso se volvió uno de esos momentos que todavía contamos."><span>Caos en partida</span><small>Una partida inesperada</small><b>El plan duró menos que nuestras risas.</b></button><button class="anecdote-card" type="button" data-anecdote-type="tender" data-anecdote-title="Momento tierno" data-anecdote-context="Después de jugar" data-anecdote-text="Cuando la partida terminó, la conversación siguió. Ahí entendí que no quería que ese encuentro fuera solo una casualidad."><span>Momento tierno</span><small>Después de jugar</small><b>La conversación no quería terminar.</b></button></div></div>
     </section>
 
-    <section class="time-section section-width" id="tiempo" aria-labelledby="time-title">
-      <div class="section-heading" data-reveal>
-        <div><p class="overline">04 — Desde aquel día</p><h2 id="time-title">El tiempo desde<br />que nos conocimos.</h2></div>
-        <p>Un contador para recordar que cada segundo desde entonces forma parte de nuestra historia.</p>
-      </div>
-      <div class="time-panel" data-reveal>
-        <p class="time-date">08 DE DICIEMBRE · 18:00 · PARAGUAY</p>
-        <div class="elapsed" id="elapsed">00d · 00h · 00m · 00s</div>
-        <p class="elapsed-label">de historia compartida</p>
-        <div class="clocks"><div><strong id="pyClock">--:--:--</strong><span>Paraguay · UTC−3</span></div><div><strong id="hnClock">--:--:--</strong><span>Honduras · UTC−6</span></div></div>
-      </div>
-    </section>
+    <section class="time-section section-width" id="tiempo" aria-labelledby="time-title"><div class="section-heading" data-reveal><div><p class="overline">04 — Desde aquel día</p><h2 id="time-title">El tiempo desde<br />que nos conocimos.</h2></div><p>Un contador para recordar que cada segundo desde entonces forma parte de nuestra historia.</p></div><div class="time-panel" data-reveal><p class="time-date">08 DE DICIEMBRE · 18:00 · PARAGUAY</p><div class="elapsed" id="elapsed">Calculando nuestra historia…</div><p class="elapsed-label">de historia compartida</p><div class="clocks"><div><strong id="pyClock">Cargando hora…</strong><span>Paraguay · America/Asuncion</span></div><div><strong id="hnClock">Cargando hora…</strong><span>Honduras · America/Tegucigalpa</span></div></div></div></section>
+
+    <section class="capsule-section section-width" id="capsula" aria-labelledby="capsule-title"><div class="section-heading" data-reveal><div><p class="overline">05 — Cápsula del tiempo</p><h2 id="capsule-title">Mensajes para<br />nuestro futuro.</h2></div><p>Algunas palabras esperan el momento correcto para abrirse.</p></div><div class="capsule-grid"><article class="capsule-card" data-unlock="2027-12-08T21:00:00Z" data-reveal><span class="capsule-lock">✦ Sellada</span><h3>Próximo cumpleaños</h3><p class="capsule-preview">Vista previa: “Mensaje sellado. Se abrirá cuando llegue el día.”</p><p class="capsule-countdown">Calculando desbloqueo…</p><button class="capsule-button" type="button" disabled>Leer cuando llegue el día</button></article><article class="capsule-card" data-unlock="2028-12-08T21:00:00Z" data-reveal><span class="capsule-lock">✦ Sellada</span><h3>Nuestro aniversario</h3><p class="capsule-preview">Vista previa: “Mensaje sellado. Se abrirá cuando llegue el día.”</p><p class="capsule-countdown">Calculando desbloqueo…</p><button class="capsule-button" type="button" disabled>Leer cuando llegue el día</button></article></div></section>
   </main>
 
   <footer class="site-footer section-width"><span>Hecho especialmente para ti</span><span>Con amor, desde cualquier distancia ♡</span></footer>
+
+  <dialog class="anecdote-dialog" id="anecdoteDialog" aria-labelledby="dialogTitle"><button class="dialog-close" type="button" data-close-dialog aria-label="Cerrar">×</button><p class="overline" id="dialogContext">Backstage</p><h2 id="dialogTitle">Una anécdota</h2><p id="dialogText"></p></dialog>
+  <dialog class="lightbox" id="lightbox" aria-label="Vista ampliada"><button class="dialog-close" type="button" data-close-lightbox aria-label="Cerrar">×</button><img id="lightboxImage" alt="Vista ampliada del recuerdo" hidden /><p id="lightboxText" hidden></p></dialog>
+
   <script src="script.js" defer></script>
 </body>
 </html>
