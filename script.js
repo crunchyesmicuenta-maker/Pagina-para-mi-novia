@@ -49,7 +49,7 @@
   const trackNote = $('#trackNote');
   const formatTime = (value) => { if (!Number.isFinite(value) || value < 0) return '00:00'; const mins = Math.floor(value / 60); return `${String(mins).padStart(2, '0')}:${String(Math.floor(value % 60)).padStart(2, '0')}`; };
   const setAudioStatus = (text, state = '') => { if (!audioStatus) return; audioStatus.textContent = text; audioStatus.className = `audio-status${state ? ` is-${state}` : ''}`; };
-  const source = (audio?.dataset.src || '').trim();
+  const source = (audio?.dataset.src || audio?.getAttribute('src') || '').trim();
   if (audio && source) { audio.src = source; audio.load(); playButton.disabled = false; progressBar.disabled = false; setAudioStatus('Cargando audio…'); }
   else { if (playButton) playButton.disabled = true; if (progressBar) progressBar.disabled = true; setAudioStatus('Sin audio configurado'); }
   audio?.addEventListener('loadedmetadata', () => { if (duration) duration.textContent = formatTime(audio.duration); setAudioStatus('Audio listo', 'ready'); });
