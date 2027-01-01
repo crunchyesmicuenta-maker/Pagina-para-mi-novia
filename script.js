@@ -23,7 +23,18 @@
   const closeIntro = () => { intro?.classList.add('is-hidden'); document.body.classList.add('is-entered'); };
   $('#enterButton')?.addEventListener('click', closeIntro);
   intro?.addEventListener('click', (event) => { if (event.target === intro) closeIntro(); });
-  window.setTimeout(closeIntro, 7500);
+  // La entrada es manual; este margen amplio solo evita dejar bloqueada la página.
+  window.setTimeout(closeIntro, 30000);
+
+  const readingProgressBar = $('#readingProgressBar');
+  const updateReadingProgress = () => {
+    if (!readingProgressBar) return;
+    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+    readingProgressBar.style.width = `${scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0}%`;
+  };
+  updateReadingProgress();
+  window.addEventListener('scroll', updateReadingProgress, { passive: true });
+  window.addEventListener('resize', updateReadingProgress);
 
   // Revelado progresivo para secciones y versos.
   const revealItems = $$('[data-reveal]');
@@ -34,7 +45,7 @@
         entry.target.classList.add('is-visible');
         currentObserver.unobserve(entry.target);
       });
-    }, { threshold: 0.12 });
+    }, { threshold: 0.08, rootMargin: '0px 0px -8% 0px' });
     revealItems.forEach((item) => observer.observe(item));
   } else revealItems.forEach((item) => item.classList.add('is-visible'));
 

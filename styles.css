@@ -112,3 +112,71 @@ section { padding: 116px 0; } .section-heading { display: flex; align-items: end
   .quote-band p { font-size: 29px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *,*::before,*::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+
+/* Dirección de arte editorial: menos cajas repetidas, más aire y jerarquía. */
+.reading-progress { position: fixed; z-index: 25; top: 0; left: 0; width: 100%; height: 2px; background: rgba(255,255,255,.06); pointer-events: none; }
+.reading-progress span { display: block; width: 0; height: 100%; background: linear-gradient(90deg,#65656e,#f5f4f2); box-shadow: 0 0 9px rgba(245,244,242,.35); transition: width .12s linear; }
+:focus-visible { outline: 1px solid #f5f4f2; outline-offset: 4px; }
+.distance .memory-card:nth-child(2) { border-color: transparent; border-radius: 0; background: transparent; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.distance .memory-card:nth-child(2):hover { border-color: var(--line-bright); background: rgba(255,255,255,.025); }
+.poem-prose .poem-line { max-width: 700px; padding-inline: clamp(10px,4vw,55px); color: #bdbdc5; text-align: left; font-size: clamp(18px,2.2vw,25px); line-height: 1.8; letter-spacing: 0; }
+.poem-prose .poem-short { padding-inline: 0; color: #efeff2; text-align: center; font-size: clamp(24px,3.2vw,38px); line-height: 1.28; letter-spacing: -.018em; }
+.poem-prose.is-visible .poem-line { transition-duration: .75s; }
+.origin-image { position: relative; cursor: zoom-in; transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease; }
+.origin-image::after { content: 'Ampliar'; position: absolute; right: 14px; bottom: 42px; padding: 7px 10px; border: 1px solid rgba(255,255,255,.25); border-radius: 99px; color: #e8e8eb; background: rgba(8,9,11,.74); font: 10px var(--sans); letter-spacing: .12em; text-transform: uppercase; opacity: 0; transform: translateY(5px); transition: opacity .25s,transform .25s; pointer-events: none; }
+.origin-image:hover,.origin-image:focus-visible { border-color: var(--line-bright); box-shadow: 0 14px 40px rgba(0,0,0,.25); transform: translateY(-3px); }
+.origin-image:hover::after,.origin-image:focus-visible::after { opacity: 1; transform: none; }
+.anecdote-card { transition: transform .3s ease, border-color .3s ease, opacity .3s ease, background .3s ease; }
+.anecdote-card:not(.is-hidden) { animation: anecdote-enter .32s ease both; }
+@keyframes anecdote-enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.lyrics-panel { scroll-behavior: smooth; scrollbar-color: #92929c rgba(255,255,255,.06); mask-image: linear-gradient(to bottom, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%); }
+.elapsed,.clocks strong { font-variant-numeric: tabular-nums lining-nums; font-feature-settings: 'tnum' 1, 'lnum' 1; }
+.elapsed { min-width: 13ch; letter-spacing: .015em; }
+.clocks { position: relative; align-items: center; }
+.clock-divider { color: #c9c9d0; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; }
+.time-difference { margin: 27px 0 0; color: #7f7f88; font-size: 10px; letter-spacing: .15em; text-transform: uppercase; }
+.capsule-card { position: relative; overflow: hidden; border-style: dashed; border-color: rgba(255,255,255,.22); }
+.capsule-card::before { position: absolute; top: 0; right: 22px; color: rgba(255,255,255,.26); font: italic 18px var(--serif); }
+.capsule-card:nth-child(1)::before { content: 'I'; } .capsule-card:nth-child(2)::before { content: 'II'; }
+.capsule-card.is-unlocked { border-style: solid; border-color: rgba(255,255,255,.36); background: linear-gradient(145deg,rgba(255,255,255,.1),rgba(255,255,255,.018)); }
+@media (max-width: 760px) {
+  .site-header { padding-top: calc(21px + env(safe-area-inset-top)); }
+  .intro { min-height: 100svh; padding: max(18px,env(safe-area-inset-top)) 16px max(18px,env(safe-area-inset-bottom)); }
+  .intro-orbit { width: min(105vw,430px); opacity: .72; }
+  .intro h1 { font-size: clamp(45px,13vw,76px); }
+  .enter-button { min-height: 46px; padding-inline: 21px; }
+  .enter-button:active { transform: scale(.97); }
+  .poem-prose .poem-line { padding-inline: 8px; font-size: clamp(17px,4.7vw,22px); line-height: 1.72; text-align: left; }
+  .poem-prose .poem-short { padding-inline: 0; font-size: clamp(22px,6vw,29px); line-height: 1.3; text-align: center; }
+  .poem-stanza.is-visible .poem-line:nth-child(n) { transition-delay: 0s; }
+  .origin-image::after { content: 'Tocar para ampliar'; right: 10px; bottom: 38px; opacity: .86; transform: none; }
+  .origin-image:hover,.origin-image:focus-visible { transform: none; }
+  .anecdote-filters { flex-wrap: nowrap; max-width: 100%; overflow-x: auto; padding: 2px 2px 10px; scrollbar-width: thin; scrollbar-color: #65656e transparent; }
+  .anecdote-filter { flex: 0 0 auto; min-height: 40px; }
+  .lyrics-panel { max-height: min(48svh,360px); padding: 22px 18px; }
+  .lyrics-panel p { line-height: 1.8; }
+  .elapsed { min-width: 0; font-size: clamp(33px,8.5vw,52px); }
+  .clocks { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; }
+  .clock-divider { align-self: center; }
+  .time-difference { line-height: 1.6; }
+  .capsule-card { padding-top: 28px; }
+  [data-reveal] { transform: translateY(14px); }
+}
+@media (max-width: 390px) {
+  .intro-orbit { width: 112vw; }
+  .intro h1 { font-size: 43px; }
+  .music-top { grid-template-columns: 48px minmax(0,1fr); }
+  .audio-status { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+  .music-controls { gap: 8px; }
+  .progress-wrap { margin-top: 9px; }
+  .poem-card { padding-inline: 13px; }
+  .anecdote-card b { font-size: 20px; }
+  .clocks { grid-template-columns: 1fr; gap: 15px; }
+  .clock-divider { order: 2; }
+  .clocks div:last-child { order: 3; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reading-progress span { transition: none; }
+  .anecdote-card:not(.is-hidden) { animation: none; }
+  .origin-image:hover,.origin-image:focus-visible { transform: none; }
+}
