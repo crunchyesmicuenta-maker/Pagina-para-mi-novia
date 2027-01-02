@@ -89,23 +89,6 @@
   $('[data-close-lightbox]')?.addEventListener('click', () => lightbox?.close());
   lightbox?.addEventListener('click', (event) => { if (event.target === lightbox) lightbox.close(); });
 
-  // Las tarjetas de momentos se sustituyeron por espacios para imágenes.
-  $$('.photo-input').forEach((input) => input.addEventListener('change', () => {
-    const file = input.files?.[0];
-    if (!file || !file.type.startsWith('image/')) return;
-    const slot = input.closest('.game-photo-slot');
-    const preview = $('.photo-preview', slot);
-    const empty = $('.photo-empty', slot);
-    const reader = new FileReader();
-    reader.addEventListener('load', () => {
-      preview.src = reader.result;
-      preview.hidden = false;
-      empty.hidden = true;
-      slot.classList.add('has-image');
-    });
-    reader.readAsDataURL(file);
-  }));
-
   const anecdoteDialog = $('#anecdoteDialog');
   $('[data-close-dialog]')?.addEventListener('click', () => anecdoteDialog?.close());
   anecdoteDialog?.addEventListener('click', (event) => { if (event.target === anecdoteDialog) anecdoteDialog.close(); });
